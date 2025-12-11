@@ -85,177 +85,83 @@ export default function Templates() {
   const [activeCategory, setActiveCategory] = useState("All")
 
   return (
-    <section id="templates" className="py-20 bg-gradient-to-br from-gray-50 to-white">
+    <section id="templates" className="py-20 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="inline-flex items-center px-4 py-2 rounded-full bg-purple-100 text-purple-800 text-sm font-medium mb-6"
-          >
-            🎨 Beautiful Templates
-          </motion.div>
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
+            transition={{ duration: 0.6 }}
             className="text-4xl font-bold text-gray-900 mb-4"
           >
-            Start with Professional Templates
+            Our Popular Courses
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-xl text-gray-600 max-w-3xl mx-auto"
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="text-lg text-gray-600 max-w-2xl mx-auto"
           >
-            Choose from our library of professionally designed templates and customize them to match your brand. 
-            Each template is fully responsive and ready for production.
+            Master full-stack development with our comprehensive courses designed for builders and creators.
           </motion.p>
         </div>
 
-        {/* Category Filter */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="flex flex-wrap justify-center gap-2 mb-12"
-        >
-          {categories.map((category) => (
-            <button
-              key={category}
-              onClick={() => setActiveCategory(category)}
-              className={`px-6 py-3 rounded-full text-sm font-medium transition-all duration-200 ${
-                activeCategory === category
-                  ? 'bg-indigo-600 text-white shadow-lg'
-                  : 'bg-white text-gray-700 hover:bg-gray-50 border border-gray-200'
-              }`}
-            >
-              {category}
-            </button>
-          ))}
-        </motion.div>
-
-        {/* Templates Grid */}
+        {/* Course Grid - 3 Columns */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {templates.filter(template => activeCategory === "All" || template.category === activeCategory).map((template, index) => (
-            <motion.div
-              key={template.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              whileHover={{ y: -5 }}
-              className="group relative bg-white rounded-2xl shadow-sm border border-gray-200 hover:border-gray-300 overflow-hidden transition-all duration-300"
-            >
-              {/* Featured Badge */}
-              {template.featured && (
-                <div className="absolute top-4 left-4 z-10">
-                  <span className="bg-gradient-to-r from-yellow-400 to-orange-400 text-white text-xs font-semibold px-3 py-1 rounded-full">
-                    Featured
-                  </span>
-                </div>
-              )}
-
-              {/* Price Badge */}
-              <div className="absolute top-4 right-4 z-10">
-                <span className={`text-sm font-semibold px-3 py-1 rounded-full ${
-                  template.price === 'Free' 
-                    ? 'bg-green-100 text-green-800' 
-                    : 'bg-indigo-100 text-indigo-800'
-                }`}>
-                  {template.price}
-                </span>
-              </div>
-
-              {/* Template Preview */}
-              <div className="aspect-video bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center relative overflow-hidden">
-                <div className="text-6xl opacity-80">{template.image}</div>
-                <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-300 flex items-center justify-center">
-                  <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex space-x-4">
-                    <button className="bg-white rounded-full p-3 shadow-lg hover:bg-gray-50 transition-colors duration-200">
-                      <EyeIcon className="h-5 w-5 text-gray-700" />
-                    </button>
-                    <button className="bg-white rounded-full p-3 shadow-lg hover:bg-gray-50 transition-colors duration-200">
-                      <HeartIcon className="h-5 w-5 text-gray-700" />
-                    </button>
-                    <button className="bg-white rounded-full p-3 shadow-lg hover:bg-gray-50 transition-colors duration-200">
-                      <ArrowDownTrayIcon className="h-5 w-5 text-gray-700" />
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              {/* Template Info */}
-              <div className="p-6">
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-sm text-indigo-600 font-medium">{template.category}</span>
-                  <div className="flex items-center space-x-1">
-                    <span className="text-yellow-400">★</span>
-                    <span className="text-sm text-gray-600">{template.rating}</span>
-                  </div>
+          {/* Display only 3 main courses in different colors */}
+          {templates.slice(0, 3).map((template, index) => {
+            const colors = [
+              'bg-gradient-to-br from-green-400 to-green-500', // Mint Green for UI/UX Design
+              'bg-gradient-to-br from-orange-400 to-orange-500', // Orange for Python
+              'bg-gradient-to-br from-purple-400 to-purple-500'  // Purple for Chat GPT
+            ];
+            
+            return (
+              <motion.div
+                key={template.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
+                className={`${colors[index]} rounded-3xl p-8 text-white relative overflow-hidden group hover:scale-105 transition-transform duration-300`}
+              >
+                {/* Course Icon */}
+                <div className="text-6xl mb-6 flex justify-center">
+                  {template.image}
                 </div>
                 
-                <h3 className="text-lg font-semibold text-gray-900 mb-2 group-hover:text-indigo-600 transition-colors duration-200">
-                  {template.title}
+                {/* Course Title */}
+                <h3 className="text-2xl font-bold mb-2 text-center">
+                  {index === 0 ? 'UI/UX Design' : index === 1 ? 'Python' : 'Chat GPT'}
                 </h3>
                 
-                <p className="text-gray-600 text-sm mb-4 line-clamp-2">
-                  {template.description}
-                </p>
+                {/* Star Rating */}
+                <div className="flex justify-center items-center space-x-1 mb-4">
+                  <span className="text-yellow-200">★</span>
+                  <span className="text-white font-semibold">4.50</span>
+                </div>
                 
-                <div className="flex items-center justify-between text-sm text-gray-500">
-                  <div className="flex items-center space-x-4">
-                    <div className="flex items-center space-x-1">
-                      <ArrowDownTrayIcon className="h-4 w-4" />
-                      <span>{template.downloads}</span>
-                    </div>
-                    <div className="flex items-center space-x-1">
-                      <HeartIcon className="h-4 w-4" />
-                      <span>{template.likes}</span>
-                    </div>
-                  </div>
-                  <button className="text-indigo-600 hover:text-indigo-700 font-medium transition-colors duration-200">
-                    Use Template
+                {/* Price */}
+                <div className="text-center mb-6">
+                  <span className="text-3xl font-bold">$36.00</span>
+                </div>
+                
+                {/* Enroll Button */}
+                <div className="flex justify-center">
+                  <button className="bg-white text-gray-900 px-6 py-3 rounded-full font-semibold hover:bg-gray-100 transition-colors duration-200">
+                    Enroll
                   </button>
                 </div>
-              </div>
-            </motion.div>
-          ))}
+                
+                {/* Floating elements */}
+                <div className="absolute top-4 right-4 opacity-20">
+                  <svg className="w-16 h-16" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                  </svg>
+                </div>
+              </motion.div>
+            );
+          })}
         </div>
-
-        {/* CTA Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="text-center mt-16"
-        >
-          <div className="bg-white rounded-2xl p-8 md:p-12 shadow-lg border border-gray-200">
-            <h3 className="text-2xl font-bold text-gray-900 mb-4">
-              Don't See What You're Looking For?
-            </h3>
-            <p className="text-gray-600 mb-6 max-w-2xl mx-auto">
-              Create your own template from scratch using our visual builder, or request a custom template from our team.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="bg-indigo-600 hover:bg-indigo-700 text-white px-8 py-3 rounded-lg font-semibold transition-colors duration-200"
-              >
-                Start from Scratch
-              </motion.button>
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="border border-gray-300 text-gray-700 hover:bg-gray-50 px-8 py-3 rounded-lg font-semibold transition-colors duration-200"
-              >
-                Request Custom Template
-              </motion.button>
-            </div>
-          </div>
-        </motion.div>
       </div>
     </section>
   )
